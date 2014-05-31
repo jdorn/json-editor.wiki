@@ -24,7 +24,7 @@ var MyParentClass = Class.extend({
   method2: function() {}
 });
 
-var MyChildClass = Class.extend({
+var MyChildClass = MyParentClass.extend({
   method1: function() {
     this._super();
   },
@@ -54,7 +54,7 @@ This file contains polyfills for old browsers.  Currently, there are only 2 poly
 
 This JSON Validator is the only part of JSON Editor that looks at the entire provided schema.  Everything else only works with bits and pieces at a time.
 
-The Validator has 2 main purposes.  The first is, as you might expect, is to validate JSON against a schema and return a list of errors.  The second purpose is to pre-process the schema to resolve any references.
+The Validator has 2 main purposes.  The first is, as you might expect, to validate JSON against a schema and return a list of errors.  The second purpose is to pre-process the schema to resolve any references.
 
 Validation results are used a number of different places.  The obvious ones are for displaying errors inline in the rendered form and powering the `validate` api call.  Another not-so-obvious use of the validation results is to determine which `oneOf` schema to use when rendering part of the form.  Consider the following JSON Schema:
 
@@ -82,7 +82,7 @@ Validation results are used a number of different places.  The obvious ones are 
 
 When the value of the form is set programatically, JSON Editor validates the value against each of the schemas and uses the first one that passes to render the form.  A similar thing is done for compound types (e.g. `{ "type": ["integer","string"] }`).
 
-The second purpose of the Validator is to pre-process the schema to resolve any `$ref`, `allOf`, and `extends` (draft 3) keywords.  The Validator flattens these keywords by merging the referenced schema into the parent one.
+The second purpose of the Validator is to pre-process the schema to resolve any `$ref`, `allOf`, and `extends` keywords.  The Validator flattens these keywords by merging the referenced schema into the parent one.
 
 This:
 ```json
@@ -107,11 +107,44 @@ This pre-processing step greatly reduces the complexity of the rest of the code,
 
 It's also worth noting that the pre-processing step is the only asynchronous part of JSON Editor.  This is to allow for loading `$ref` URLs via ajax.
 
-The Validator code itself is very complex.  It starts with the outermost schema and recursively descends to child schemas, validating along the way.  All of the JSON Schema Draft 3 and Draft 4 keywords are supported.  At each step in the recursive descent, JSON Editor will also call any custom validation functions defined in `JSONEditor.defaults.custom_validators`.
+The Validator code itself is very complex.  It starts with the outermost schema and recursively descends to child schemas, validating along the way.  All of the JSON Schema Draft 3 and Draft 4 keywords are supported.  
+
+If there is a validation error, a simple error object is added to an array.  At the end of validation, this array of errors is returned.  An empty array is returned if there are no validation errors.  Each error object in the array has 3 properties, `path`, `property`, and `message`.  
+
+```json
+{
+  "path": "root.person.first_name",
+  "property": "minLength",
+  "message": "Value must be at least 2 characters long"
+}
+```
+
+At each step in the recursive descent, JSON Editor will also call any custom validation functions defined in `JSONEditor.defaults.custom_validators`.
 
 IconLib (src/iconlib.js)
 -----------------
-Documentation coming soon...
+JSON Editor supports multiple icon libraries.  These are used to add icons to buttons.
+
+All icon libraries extend `JSONEditor.AbstractIconLib`.  AbstractIconLib is set up to make it really easy to add new icon library support.  Here's the code for FontAwesome4 support (src/iconlibs/fontawesome4.js):
+
+```js
+JSONEditor.defaults.iconlibs.fontawesome4 = JSONEditor.AbstractIconLib.extend({
+  mapping: {
+    collapse: 'caret-square-o-down',
+    expand: 'caret-square-o-right',
+    delete: 'times',
+    edit: 'pencil',
+    add: 'plus',
+    cancel: 'ban',
+    save: 'save',
+    moveup: 'arrow-up',
+    movedown: 'arrow-down'
+  },
+  icon_prefix: 'fa fa-'
+});
+```
+
+Calling `getIcon("cancel")` will return the DOM element `<i class="fa fa-ban"></i>`.  If you want to add an icon library that doesn't conform to this style, you can override the `getIcon` method and handle the DOM creation yourself.
 
 Theme (src/theme.js)
 -------------------
