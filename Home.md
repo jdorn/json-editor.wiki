@@ -4,7 +4,6 @@ This document assumes basic knowledge of JSON Schema.
 
 This document is a work in progress.  More will be added soon.
 
-you can see a live editable example at [runnable.com](http://runnable.com/U5qVfuxki0IWsoKX/json-editor-for-javascript)
 Overall Structure
 ---------------------
 JSON Editor is built to be extremely modular.  This section will go over each of the modular components and how they work together.
