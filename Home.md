@@ -36,12 +36,12 @@ Every part of JSON Editor is a class.  This makes it easy to extend parts as nee
 
 ### Utilities (src/utilities.js)
 
-JSON Editor was originally built as a jQuery plugin.  When the jQuery dependency was removed, a couple utility functions were added in it's place.
+JSON Editor was originally built as a jQuery plugin.  When the jQuery dependency was removed, a couple utility functions were added in its place.
 
 *  __$extend__ - Just like `jQuery.extend`, except it is recursive by default.
 *  __$each__ - Identical behavior to `jQuery.each`
-*  __$trigger__ - Trigger a native javascript event
-*  __$triggerc__ - Trigger a custom javascript event
+*  __$trigger__ - Trigger a native JavaScript event
+*  __$triggerc__ - Trigger a custom JavaScript event
 
 #### IE9 (src/ie9.js)
 
