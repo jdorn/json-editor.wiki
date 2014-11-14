@@ -12,7 +12,7 @@ JSON Editor is built to be extremely modular.  This section will go over each of
 
 These files wrap everything in a closure to keep things self contained.
 
-In addition, `intro.js` has licence information in a comment at the top along with the current version number and date.  JSON Editor uses Semantic Versioning and is in the pre-1.0 phase.  Every single code commit should increment the patch version.  Major new features or backwards compatibility breaks should increment the minor version.
+In addition, `intro.js` has licence information in a comment at the top along with the current version number and date.  JSON Editor uses Semantic Versioning and is in the pre-1.0 phase.  This version number is incremented whenever code is pushed to github.  The minor version is incremented when major new features or backwards compatibility breaks are added. Otherwise, the patch version is incremented.
 
 ### Class Inheritance (src/class.js)
 
@@ -32,7 +32,7 @@ var MyChildClass = MyParentClass.extend({
 });
 ```
 
-Every part of JSON Editor is a class.  This makes it easy to extend parts as needed.
+Every part of JSON Editor is a class.  This makes it easy to extend parts as needed without modifying the core code directly.
 
 ### Utilities (src/utilities.js)
 
@@ -45,16 +45,15 @@ JSON Editor was originally built as a jQuery plugin.  When the jQuery dependency
 
 #### IE9 (src/ie9.js)
 
-This file contains polyfills for old browsers.  Currently, there are only 2 polyfills:
+This file contains polyfills for old browsers.  Currently, there are only 3 polyfills:
 
 *  requestAnimationFrame
 *  CustomEvent constructor
+*  Array.isArray
 
 ### Validator (src/validator.js)
 
-This JSON Validator is the only part of JSON Editor that looks at the entire provided schema.  Everything else only works with bits and pieces at a time.
-
-The Validator has 2 main purposes.  The first is, as you might expect, to validate JSON against a schema and return a list of errors.  The second purpose is to pre-process the schema to resolve any references.
+The validator is responsible for validating JSON against a JSON Schema and returning a list of errors. The validator is run automatically every time the editor's value changes.
 
 Validation results are used a number of different places.  The obvious ones are for displaying errors inline in the rendered form and powering the `validate` api call.  Another not-so-obvious use of the validation results is to determine which `oneOf` schema to use when rendering part of the form.  Consider the following JSON Schema:
 
@@ -81,31 +80,6 @@ Validation results are used a number of different places.  The obvious ones are 
 ```
 
 When the value of the form is set programatically, JSON Editor validates the value against each of the schemas and uses the first one that passes to render the form.  A similar thing is done for compound types (e.g. `{ "type": ["integer","string"] }`).
-
-The second purpose of the Validator is to pre-process the schema to resolve any `$ref`, `allOf`, and `extends` keywords.  The Validator flattens these keywords by merging the referenced schema into the parent one.
-
-This:
-```json
-{
-  "type": "string",
-  "allOf": [
-    { "minLength": 3 },
-    { "maxLength": 10 }
-  ]
-}
-```
-is flattened to this:
-```json
-{
-  "type": "string",
-  "minLength": 3,
-  "maxLength": 10
-}
-```
-
-This pre-processing step greatly reduces the complexity of the rest of the code, but has a couple downsides, most notably preventing support for recursive schemas.  
-
-It's also worth noting that the pre-processing step is the only asynchronous part of JSON Editor.  This is to allow for loading `$ref` URLs via ajax.
 
 The Validator code itself is very complex.  It starts with the outermost schema and recursively descends to child schemas, validating along the way.  All of the JSON Schema Draft 3 and Draft 4 keywords are supported.  
 
@@ -148,11 +122,42 @@ Calling `getIcon("cancel")` will return the DOM element `<i class="fa fa-ban"></
 
 Theme (src/theme.js)
 -------------------
-Documentation coming soon...
+Themes handle DOM creation, layout, and styling of JSON Editor forms. All themes extend the `JSONEditor.AbstractTheme` class. 
+
+There are a handful of themes provided by default and it's fairly easy to create your own. The methods in the abstract class return sensible default DOM node structures, so in most cases you can just do something like this:
+
+```js
+JSONEditor.defaults.themes.mytheme = JSONEditor.AbstractTheme.extend({
+  getTable: function() {
+    // Base function creates an empty <table> DOM element
+    var el = this._super();
+    
+    // Modify this base element
+    el.style.fontSize = '50px';
+
+    return el;
+  }
+});
+```
 
 Template (src/template.js)
 --------------------
-Documentation coming soon
+A "template" in JSON Editor refers to javascript template engines like Mustache or Handlebars.  Templates are objects with a `compile` method that returns a compiled template function. This function takes 2 a single `view` parameter containing variables and returns a string.  Here is a barebones example:
+
+```js
+var mytemplate = {
+  compile: function(template_string) {
+    return function(view) {
+      return template_string + ' (' + JSON.stringify(view) + ')';
+    }
+  }
+};
+```
+
+Templates are used in a number of different places:
+*  The `template` keyword for schemas of type `string`
+*  The `headerTemplate` schema keyword
+*  The `enumSource.filter`, `enumSource.title`, and `enumSource.value` schema keywords
 
 Editor (src/editor.js)
 ---------------------
@@ -160,12 +165,39 @@ Documentation coming soon
 
 Core (src/core.js)
 -----------------------
-Documentation coming soon
+The core JSON Editor code provides some utility functions and glues all the other modular components together.
+
+The `JSONEditor.expandSchema` utility function resolves any `$ref`, `allOf`, and `extends` keywords. These keywords are flattened by merging the referenced schema into the parent one.
+
+This:
+```json
+{
+  "type": "string",
+  "allOf": [
+    { "minLength": 3 },
+    { "maxLength": 10 }
+  ]
+}
+```
+is flattened to this:
+```json
+{
+  "type": "string",
+  "minLength": 3,
+  "maxLength": 10
+}
+```
+
+This pre-processing step greatly reduces the complexity of the rest of the code.
+
+Expanding schemas is the only asynchronous part of JSON Editor. This is to allow for loading external `$ref` URLs via ajax.
+
+More documentation for `core.js` coming soon.
 
 Defaults (src/defaults.js)
 ------------------------
-Documentation coming soon
+This file sets default options and makes it possible to use JSON Editor without any configuration if desired.  Any of the defaults can be overridden after JSON Editor is loaded on the page.
 
 jQuery Wrapper (src/jquery.js)
 ------------------------
-Documentation coming soon
+JSON Editor can also be used as a jQuery plugin. This feature is deprecated and may be removed in the future.  This file creates a small jQuery plugin and dispatches calls to the real JSONEditor library. If jQuery is not loaded on the page, this file does nothing.
