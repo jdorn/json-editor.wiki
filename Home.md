@@ -161,7 +161,65 @@ Templates are used in a number of different places:
 
 Editor (src/editor.js)
 ---------------------
-Documentation coming soon
+This file defines the base class for all editors - `JSONEditor.AbstractEditor`.  An `editor` is a class that provides an editing interface for a schema.  For example, a boolean editor may render a checkbox and label.  Some editors, like those for objects and arrays, contain child editors.  This recursive structure allows JSON Editor to support arbitrary levels of nesting in a JSON Schema.
+
+`JSONEditor.defaults.resolvers` contains an array or resolver functions for determining which editor to use for a particular schema.  If a resolver function matches, it returns the name of the editor, otherwise it returns null and the next resolver function is checked.  For example, there is a resolver function that checks for `{"type":"boolean"}` and returns the boolean editor if it matches.
+
+The AbstractEditor class defines many methods which can be extended by child classes.  These are explained below.
+
+### editor.preBuild()
+This is called right after instantiating the editor.  You can put any setup code here, but do not create any DOM elements.  For example, you can parse the schema options, setup your data structures, instantiate and pre-build child editors, etc.
+
+This function has access to the following object properties:
+
+*  `this.schema` - A copy of the JSON Schema for this editor
+*  `this.options` - Editor options (from the schema or set globally)
+*  `this.jsoneditor` - A reference to the root JSONEditor instance.
+*  `this.parent` - A reference to the parent editor or `null` in the case of the root.
+*  `this.key` - The key of this field. For example, in `{"properties": { "name": {"type": "string"}}}`, the key for the string editor would be `name`.  The key is "root" for the root editor.
+*  `this.path` - A dot separated path to the current editor (e.g. "root.person.name").  The last segment is the same as `this.key`.
+*  `this.formname` - The editor path in a form-friendly format (e.g. `root[person][name]`).
+
+### editor.build()
+This is where you create DOM elements and render them to the screen.  This function has access to all the properties in `preBuild` plus:
+
+*  `this.container` - The containing DOM element for the editor.
+*  `this.theme` - An instance of a theme class (i.e. one extending `JSONEditor.AbstractTheme`).  Use this to create DOM structures.
+
+When the user changes the value of the editor (e.g. by checking a checkbox), it needs to alert JSON Editor by calling `this.onChange(true);`.  You also probably want to store this value by calling `this.refreshValue()`.
+
+### editor.postBuild()
+This is called immediately after `build` and is usually used to setup event listeners and do any last minute cleanup.
+
+The abstract `postBuild` function has some default functionality, so make sure to call `this._super()` if you decide to override it.
+
+### editor.setValue(value, initial=false)
+This is called when the editor's value is changed programatically.  It should update the UI to reflect the new value.  For example, calling `setValue(false)` on a boolean editor should uncheck the checkbox.
+
+The `initial` parameter is set to `true` when setting the initial (or default) value of the editor.
+
+This function should call `this.refreshValue()` when done.
+
+### editor.refreshValue()
+This function should build the JSON value for the editor and store it in `this.value`.  For example, a simple string editor could do `this.value = this.input.value;`
+
+*note - `this.value` is what `editor.getValue()` returns
+
+### editor.destroy()
+This should destroy all DOM elements and event listeners, delete all variables, and clean up any memory used.  The abstract function handles some of the common `destroy` tasks, so you should call `this._super()` at the end if you decide to extend this method.
+
+### Other methods
+Documentation for the other methods is coming soon:
+*  setupWatchListeners()
+*  onWatchedFieldChange()
+*  showValidationErrors(errors)
+*  enable()
+*  disable()
+*  getNumColumns()
+*  register()
+*  unregister()
+*  addLinks()
+*  updateHeaderText()
 
 Core (src/core.js)
 -----------------------
