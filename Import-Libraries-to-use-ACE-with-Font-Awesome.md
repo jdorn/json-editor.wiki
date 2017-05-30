@@ -10,6 +10,7 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
 ***
 
 **Example Header:**
+
     <head>
       <meta charset="utf-8" />
       <title>JSON Editor for ACE</title>
