@@ -1,0 +1,36 @@
+Very often, when JSON data contains larger text elements, the text is edited with specialized editor. Especially when you want to use the JSON editor offline you the ACE and font-awesome offline as well.
+This page provides an example to achieve integrate the ACE editor with JSON Editor. All you have to do is:
+* assume your JSON editor is installed in  ___json_editor/___
+* download [Font Awesome](https://github.com/FortAwesome/Font-Awesome/archive/master.zip)
+* unzip folder an store in folder of you JSON editor, e.g. ___json_editor/font-awesome-4.7.0/___
+* download [ACE Editor](https://github.com/ajaxorg/ace/archive/master.zip)
+* unzip zip-file and copy subdirectory ___lib/ace___ into you JSON editor folder as ___json_editor/ace/___
+* embed the libraries and CSS into the header
+
+***
+
+**Example Header:**
+    <head>
+      <meta charset="utf-8" />
+      <title>JSON Editor for ACE</title>
+      <!-- JQuery CSS -->
+      <link href="../jquery/jquery-ui.css" rel="stylesheet">
+      <!-- Bootstrap Core CSS -->
+      <link href="css/bootstrap.min.css" rel="stylesheet">
+      <!-- Font-Awesome CSS -->
+      <link href="font-awesome-4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+      <script src="ace/src-noconflict/ace.js" type="text/javascript" charset="utf-8"></script>
+      <script>
+        // Set the default CSS theme and icon library globally
+        JSONEditor.defaults.theme = 'bootstrap3';
+        JSONEditor.defaults.iconlib = 'fontawesome4';
+        JSONEditor.plugins.ace.theme = 'xcode';
+      </script>    
+    </head>
+At the end of the JSON editor import JQuery assuming that you JQuery installed in the subdirectory ___json_editor/jquery/___
+
+        ....
+        <script src="jquery/external/jquery/jquery.js" type="text/javascript"></script>
+      </body>
+    </html>
