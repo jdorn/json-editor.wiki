@@ -30,6 +30,8 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
         JSONEditor.plugins.ace.theme = 'xcode';
       </script>    
     </head>
+    ....
+
 At the end of the JSON editor import JQuery assuming that you downloaded JQuery and stored the uncompressed ZIP in the subdirectory ___json_editor/jquery/___
 
         ....
