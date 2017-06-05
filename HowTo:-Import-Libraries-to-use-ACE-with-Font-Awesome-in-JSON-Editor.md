@@ -7,6 +7,7 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
 * unzip zip-file and copy subdirectory ___lib/ace___ into you JSON editor folder as ___json_editor/ace/___
 * embed the libraries and CSS into the header.
 * Download [JQuery](https://jquery.com/download/) and uncompress JQuery in the subdirectory of your JSON editor.
+* Create a JSON Schema for a JSON with [json2schema.html](https://niebert.github.io/json-editor/doc4json2schema.html)
 
 ***
 
