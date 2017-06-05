@@ -1,11 +1,12 @@
-Very often, when JSON data contains larger text elements, the text is edited with specialized editor. Especially when you want to use the JSON editor offline you the ACE and font-awesome offline as well.
+Very often, when JSON data contains larger text elements, the text is edited with specialized editor. Especially when you want to use the JSON editor offline without internet connectivity, e.g. the editor ACE and font-awesome and JQuery had to be available on your device as well.
 This page provides an example to achieve integrate the ACE editor with JSON Editor. All you have to do is:
 * assume your JSON editor is installed in  ___json_editor/___
 * download [Font Awesome](https://github.com/FortAwesome/Font-Awesome/archive/master.zip)
 * unzip folder an store in folder of you JSON editor, e.g. ___json_editor/font-awesome-4.7.0/___
 * download [ACE Editor](https://github.com/ajaxorg/ace/archive/master.zip)
 * unzip zip-file and copy subdirectory ___lib/ace___ into you JSON editor folder as ___json_editor/ace/___
-* embed the libraries and CSS into the header
+* embed the libraries and CSS into the header.
+* Download [JQuery](https://jquery.com/download/) and uncompress JQuery in the subdirectory of your JSON editor.
 
 ***
 
@@ -29,7 +30,7 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
         JSONEditor.plugins.ace.theme = 'xcode';
       </script>    
     </head>
-At the end of the JSON editor import JQuery assuming that you JQuery installed in the subdirectory ___json_editor/jquery/___
+At the end of the JSON editor import JQuery assuming that you downloaded JQuery and stored the uncompressed ZIP in the subdirectory ___json_editor/jquery/___
 
         ....
         <script src="jquery/external/jquery/jquery.js" type="text/javascript"></script>
