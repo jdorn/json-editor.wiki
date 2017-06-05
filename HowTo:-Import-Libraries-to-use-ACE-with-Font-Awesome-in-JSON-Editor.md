@@ -12,7 +12,7 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
 ***
 
 **Example Header:**
-
+```html
     <head>
       <meta charset="utf-8" />
       <title>JSON Editor for ACE</title>
@@ -32,10 +32,11 @@ This page provides an example to achieve integrate the ACE editor with JSON Edit
       </script>    
     </head>
     ....
-
+```
 At the end of the JSON editor import JQuery assuming that you downloaded JQuery and stored the uncompressed ZIP in the subdirectory ___json_editor/jquery/___
-
+```html
         ....
         <script src="jquery/external/jquery/jquery.js" type="text/javascript"></script>
       </body>
     </html>
+```
