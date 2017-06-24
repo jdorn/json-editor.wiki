@@ -18,4 +18,4 @@ The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes a
      this.prev()  // Method: this.current-- if this.current > 0
      this.edit()  // Method: call the JSON Editor for current record in editor
 
-Use font-awesome icons for calling the methods of the ___LargeArrayEditor___. By calling the JSON editor just a single record (hash/object) the capacity problem in a browser to handle large arrays was solved. 
+Use font-awesome icons for calling the methods of the ___LargeArrayEditor___. By calling the JSON editor just a single record (hash/object) of the array the javascript timeout problem in a browser is solved and you are able to handle large arrays with the JSON editor. 
