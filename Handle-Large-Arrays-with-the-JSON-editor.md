@@ -5,12 +5,12 @@ The solution is a wrapper for the JSON editor. Jeremy Dorns JSON editor is used 
  
 ## Create a Wrapper Class 
 First you will create a wrapper class for large array with the following methods
-
+```javascript
     var vLAE = new LargeArrayEditor()
-
+```
 The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes and methods
 ```javascript
-     this.la = ... // Attribute: array of record
+     this.la = [{...},...,{...}] // Attribute: large array of record this.la[0] is an object/hash
      this.current = 0; // Attribute: is the current index of the 
 
      this.first()  // Method: set current=0
