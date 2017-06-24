@@ -9,6 +9,7 @@ First you will create a wrapper class for large array with the following methods
     var vLAE = new LargeArrayEditor()
 
 The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes and methods
+```javascript
      this.la = ... // Attribute: array of record
      this.current = 0; // Attribute: is the current index of the 
 
@@ -17,5 +18,5 @@ The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes a
      this.next()  // Method: this.current++ if this.current < this.la.length-1
      this.prev()  // Method: this.current-- if this.current > 0
      this.edit()  // Method: call the JSON Editor for current record in editor
-
+```
 Use font-awesome icons for calling the methods of the ___LargeArrayEditor___. By calling the JSON editor just a single record (hash/object) of the array the javascript timeout problem in a browser is solved and you are able to handle large arrays with the JSON editor. 
