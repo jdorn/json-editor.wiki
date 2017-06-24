@@ -1,4 +1,4 @@
-Very often, when JSON data contains larger text elements, the text is edited with specialized editor. Especially when you want to use the JSON editor offline without internet connectivity, e.g. the editor ACE and font-awesome and JQuery had to be available on your device as well.
+Very often, when JSON data contains larger text elements, the text is edited with specialized editors (like [ACE](https://ace.c9.io/)). Especially when you want to use the JSON editor offline and use ACE without internet connectivity, the required editor ACE, font-awesome and JQuery had to be available on your device as well.
 This page provides an example to achieve integrate the ACE editor with JSON Editor. All you have to do is:
 * assume your JSON editor is installed in  ___json_editor/___
 * download [Font Awesome](https://github.com/FortAwesome/Font-Awesome/archive/master.zip)
