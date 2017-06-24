@@ -10,7 +10,7 @@ First you will create a wrapper class for large array with the following methods
 ```
 The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes and methods
 ```javascript
-     this.la = [{...},...,{...}] // Attribute: large array of record this.la[0] is an object/hash
+     this.la = [...] // Attribute: large array of record this.la[0] is an object/hash
      this.current = 0; // Attribute: is the current index of the selected record in this.la
 
      this.first()  // Method: set current=0
