@@ -6,16 +6,16 @@ The solution is a wrapper for the JSON editor. Jeremy Dorns JSON editor is used 
 ## Create a Wrapper Class 
 First you will create a wrapper class for large array with the following methods
 
-   var vLAE = new LargeArrayEditor()
+    var vLAE = new LargeArrayEditor()
 
 The ___LargeArrayEditor___ is a JavaScript-Class with the following attributes and methods
-   this.la = ... // Attribute: array of record
-   this.current = 0; // Attribute: is the current index of the 
+     this.la = ... // Attribute: array of record
+     this.current = 0; // Attribute: is the current index of the 
 
-   this.first()  // Method: set current=0
-   this.last()  // Method: set current=this.la.length-1
-   this.next()  // Method: this.current++ if this.current < this.la.length-1
-   this.prev()  // Method: this.current-- if this.current > 0
-   this.edit()  // Method: call the JSON Editor for current record in editor
+     this.first()  // Method: set current=0
+     this.last()  // Method: set current=this.la.length-1
+     this.next()  // Method: this.current++ if this.current < this.la.length-1
+     this.prev()  // Method: this.current-- if this.current > 0
+     this.edit()  // Method: call the JSON Editor for current record in editor
 
 Use font-awesome icons for calling the methods of the ___LargeArrayEditor___. By calling the JSON editor just a single record (hash/object) the capacity problem in a browser to handle large arrays was solved. 
