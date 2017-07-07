@@ -27,7 +27,9 @@ An example implementation of the LargeArray implementation can be seen in a [for
 * created Javascript Class Creator JSCC 2017/07/07 13:36:48
 * https://niebert.github.io/JavascriptClassCreator
 * File: [https://www.github.com/niebert/json-editor/docs/largearray/js/editor4json.js](https://github.com/niebert/json-editor/blob/master/docs/largearray/js/editor4json.js)
-* Example shows furthermore how to load/save a file with [FileSaver.js](https://github.com/eligrey/FileSaver.js/) 
+* Example shows furthermore how to load/save a file with [FileSaver.js](https://github.com/eligrey/FileSaver.js/)
+* Use [UglifyJS Online](https://skalman.github.io/UglifyJS-online/) to compress code.
+ 
 ### Attributes: Editor4JSON
 
 #### aEditor:JSONEditor
