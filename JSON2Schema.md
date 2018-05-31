@@ -1,8 +1,8 @@
 The JSON-Editor written by Jeremy Dorn needs a JSON Schema to define the required valid input for the JSON file processed with the editor. The tool ___json2schema.html___ runs entirely in the browser and creates a JSON schema.
 * You can start the JSON2Schema tool directly via [https://niebert.github.io/json-editor/plugins/json2schema.html](https://niebert.github.io/json-editor/plugins/json2schema.html) or
-*  you can populate the JSON input via a [HTML form submission](https://niebert.github.io/json-editor/doc4json2schema.html) with the following HTML code in your website.
+*  you can populate the JSON input via a [HTML form submission](https://niebert.github.io/json-editor-dorn/doc4json2schema.html) with the following HTML code in your website.
 ```html
-<form action="https://niebert.github.io/json-editor/plugins/json2schema.html" 
+<form action="https://niebert.github.io/JSON2Schema/index.html" 
       method="get" target="_blank">
   <textarea name="jsoninput" rows="5" cols="85">
      {
